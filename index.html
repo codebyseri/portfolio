@@ -3,380 +3,380 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#eef1fb" />
     <meta
       name="description"
-      content="웹 퍼블리셔 김미진의 플레이리스트 포트폴리오"
+      content="감각적인 디자인의 리듬 위에, 단단한 코드의 선율을 얹습니다. 웹디자이너·퍼블리셔 김미진의 플레이리스트 포트폴리오"
     />
-    <title>MJ's Portfolio</title>
+    <title>김미진 | Playlist of Design &amp; Code</title>
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
-    <link rel="stylesheet" href="css/style.css?v=20260826" />
-    <script src="js/script.js" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=20261214b" />
+    <script src="js/vendor/gsap.min.js" defer></script>
+    <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="js/vendor/SplitText.min.js" defer></script>
+    <script src="js/script.js?v=20261214b" defer></script>
   </head>
 
   <body>
-    <div class="glow g1"></div>
-    <div class="glow g2"></div>
-    <main class="shell">
-      <aside class="sidebar">
-        <a class="brand" href="#home">S</a>
-        <nav>
-          <a class="nav active" href="#home"
-            ><i class="fa-solid fa-house"></i><span>Home</span></a
-          ><a class="nav" href="#projects"
-            ><i class="fa-solid fa-compact-disc"></i><span>Works</span></a
-          ><a class="nav" href="#skills"
-            ><i class="fa-solid fa-sliders"></i><span>Skills</span></a
-          ><a class="nav" href="#visual"
-            ><i class="fa-regular fa-image"></i><span>Visual</span></a
-          >
-        </nav>
-        <button class="nav" id="open-profile-modal" type="button">
-          <i class="fa-regular fa-user"></i><span>About</span>
-        </button>
-      </aside>
-      <div class="main">
-        <header class="topbar">
-          <div>
-            <p class="eyebrow">WEB PUBLISHER · UI DESIGNER</p>
-            <h1>
-              <span>좋아하는 음악처럼,</span>
-              <span>자꾸 머물고 싶은 웹을 디자인합니다.</span>
-            </h1>
+    <a class="skip" href="#tracks">본문 바로가기</a>
+    <div class="glow g1" aria-hidden="true"></div>
+    <div class="glow g2" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true"><span></span></div>
+
+    <!-- ================= HERO ================= -->
+    <header class="hero wrap" id="top">
+      <div class="hero-top">
+        <span class="available"><i></i> Available for work</span>
+      </div>
+
+      <div class="hero-body">
+        <div class="hero-copy">
+          <p class="eyebrow">WEB PUBLISHER · UI DESIGNER</p>
+          <h1 class="hero-title js-headline">
+            <span>좋아하는 <em>음악</em>처럼,</span>
+            <span>자꾸 머물고 싶은</span>
+            <span>웹을 디자인합니다.</span>
+          </h1>
+          <p class="hero-sub">
+            멈춘 시안을 웹으로 재생하는 웹디자이너·퍼블리셔
+            <strong>김미진</strong>입니다.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary magnetic" href="#tracks"
+              ><i class="fa-solid fa-play"></i> Now Playing</a
+            >
+            <a class="btn magnetic" href="#contact">Contact</a>
           </div>
-          <div class="top-actions">
-            <span class="available"><i></i> Available for work</span
-            ><button class="avatar" id="avatar-profile">
-              <img src="images/p.webp" alt="김미진 프로필" />
-            </button>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="turntable">
+            <div class="vinyl">
+              <div class="album-art"></div>
+            </div>
+            <div class="tonearm"><span></span></div>
           </div>
-        </header>
-        <div class="grid" id="home">
-          <section class="hero card">
-            <div class="hero-copy">
-              <span class="pill"
-                ><i class="fa-solid fa-wave-square"></i> NOW PLAYING</span
-              >
-              <h2 id="current-title">UNOVE</h2>
-              <p class="desc" id="current-description">
-                브랜드의 세련된 감도를 유지하며, 더 편안하고 직관적인 화면
-                흐름을 다듬었습니다.<br />UNOVE 웹 리디자인 프로젝트를
-                감상해보세요.
-              </p>
-              <div class="controls">
-                <button id="prev-track" aria-label="이전 트랙">
-                  <i class="fa-solid fa-backward-step"></i></button
-                ><button
-                  class="play"
-                  id="toggle-play"
-                  aria-label="재생 또는 일시정지"
-                >
-                  <i class="fa-solid fa-pause"></i></button
-                ><button id="next-track" aria-label="다음 트랙">
-                  <i class="fa-solid fa-forward-step"></i>
-                </button>
-              </div>
-            </div>
-            <div class="turntable">
-              <div class="vinyl playing" id="main-vinyl">
-                <div class="album-art" id="current-art"></div>
-              </div>
-              <div class="tonearm playing" id="player-tonearm">
-                <span></span>
-              </div>
-            </div>
-          </section>
-          <aside class="queue card" id="projects">
-            <div class="heading">
-              <div>
-                <p class="eyebrow">CURATED WORKS</p>
-                <h2>Project queue</h2>
-              </div>
-              <small>04 tracks</small>
-            </div>
-            <div class="track-list">
-              <article
-                class="track active"
-                tabindex="0"
-                data-title="UNOVE"
-                data-img="./images/unove-hero.jpg"
-                data-description="브랜드의 세련된 감도를 유지하며, 더 편안하고 직관적인 화면 흐름을 다듬었습니다. UNOVE 웹 리디자인 프로젝트를 감상해 보세요."
-                data-url="./html/web_project01.html"
-              >
-                <b>01</b><img src="images/unove-hero.jpg" alt="UNOVE" />
-                <div>
-                  <h3>UNOVE</h3>
-                  <p>Brand site · Redesign</p>
-                </div>
-                <em>03:24</em><i class="fa-solid fa-play"></i>
-              </article>
-              <article
-                class="track"
-                tabindex="0"
-                data-title="FILA"
-                data-img="./images/FILA Logo.jpeg"
-                data-description="FILA 웹사이트의 UI와 컴포넌트를 리액트(React)로 재현한 |클론 코딩 프로젝트입니다."
-                data-url="./html/web_project02.html"
-              >
-                <b>02</b><img src="images/FILA Logo.jpeg" alt="FILA" />
-                <div>
-                  <h3>FILA</h3>
-                  <p>Responsive web · React</p>
-                </div>
-                <em>04:10</em><i class="fa-solid fa-play"></i>
-              </article>
-              <article
-                class="track"
-                tabindex="0"
-                data-title="LANEIGE"
-                data-img="./images/laneige-hero.jpg"
-                data-description="맑고 촉촉한 브랜드 무드를 직관적인 커머스 UI로 표현했습니다. 라네즈 리디자인 프로젝트를 만나보세요."
-                data-url="./html/web_project03.html"
-              >
-                <b>03</b><img src="images/laneige-hero.jpg" alt="LANEIGE" />
-                <div>
-                  <h3>LANEIGE</h3>
-                  <p>Commerce UI · Redesign</p>
-                </div>
-                <em>03:48</em><i class="fa-solid fa-play"></i>
-              </article>
-              <!-- <article
-                class="track"
-                tabindex="0"
-                data-title="Epost"
-                data-img="./images/epostlogo.png"
-                data-description="우체국 특유의 신뢰감 있는 브랜드 가치를 바탕으로, 복잡했던 이용 흐름을 직관적이고 편리하게 다듬었습니다. 새로운 우체국 웹을 만나보세요."
-                data-url="./html/web_project04.html"
-              >
-                <b>04</b><img src="./images/epostlogo.png" alt="Epost" />
-                <div>
-                  <h3>Epost</h3>
-                  <p>Official Platform · Redesign</p>
-                </div>
-                <em>03:20</em><i class="fa-solid fa-play"></i>
-              </article> -->
-            </div>
-            <p class="hint">
-              <i class="fa-solid fa-arrow-pointer"></i> 한 번 선택하고, 다시
-              누르면 프로젝트가 열려요.
-            </p>
-          </aside>
-          <div class="toolkit-row">
-            <section class="skills card" id="skills">
-              <div class="heading">
-                <div>
-                  <p class="eyebrow">MY TOOLKIT</p>
-                  <h2>Creative skills</h2>
-                </div>
-              </div>
-              <div class="skill-tags">
-                <div class="skill-tag-row">
-                  <span>HTML / CSS</span>
-                  <span>JavaScript</span>
-                  <span>React</span>
-                  <span>Figma</span>
-                </div>
-                <div class="skill-tag-row">
-                  <span>Photoshop</span>
-                  <span>Illustrator</span>
-                  <span>InDesign</span>
-                  <span>After Effects</span>
-                </div>
-              </div>
-            </section>
-            <section class="stats card">
-              <p class="eyebrow">PLAYLIST DNA</p>
-              <h2>My working style</h2>
-              <div class="working-style-list">
-                <p>
-                  <strong>Clear UI</strong>
-                  <span>정보 구조와 위계를 명확하게</span>
-                </p>
-                <p>
-                  <strong>Brand Mood</strong>
-                  <span>브랜드 무드를 유지한 화면 설계</span>
-                </p>
-                <p>
-                  <strong>Clean Code</strong>
-                  <span>수정과 재사용을 고려한 퍼블리싱</span>
-                </p>
-              </div>
-              <button id="card-profile">
-                More about me <i class="fa-solid fa-arrow-right"></i>
-              </button>
-            </section>
-          </div>
-          <section class="visual card" id="visual">
-            <div class="heading">
-              <div>
-                <p class="eyebrow">VISUAL EDIT</p>
-                <h2>Artwork archive</h2>
-              </div>
-              <div class="artwork-heading-actions">
-                <div class="artwork-nav" aria-label="작품 목록 이동">
-                  <button
-                    id="artwork-prev"
-                    type="button"
-                    aria-label="이전 작품"
-                  >
-                    <i class="fa-solid fa-angle-left"></i>
-                  </button>
-                  <button
-                    id="artwork-toggle"
-                    type="button"
-                    aria-label="자동 슬라이드 일시정지"
-                    aria-pressed="false"
-                  >
-                    <i class="fa-solid fa-pause"></i>
-                  </button>
-                  <button
-                    id="artwork-next"
-                    type="button"
-                    aria-label="다음 작품"
-                  >
-                    <i class="fa-solid fa-angle-right"></i>
-                  </button>
-                  <button
-                    class="artwork-overview-button"
-                    id="open-artwork-overview"
-                    type="button"
-                    aria-label="작품 전체보기"
-                  >
-                    <i class="fa-solid fa-border-all"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-            <div class="artworks">
-              <figure class="artwork-soft">
-                <img src="images/gallery01.jpg" alt="비주얼 작업 1" />
-                <figcaption>Award</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery02.png" alt="비주얼 작업 2" />
-                <figcaption>Merchandise</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery03.png" alt="비주얼 작업 3" />
-                <figcaption>Graphic</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery04.png" alt="비주얼 작업 4" />
-                <figcaption>Character</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery05.jpg" alt="비주얼 작업 5" />
-                <figcaption>Editorial</figcaption>
-              </figure>
-            </div>
-          </section>
+          <p class="now-caption">
+            <span class="eq"><i></i><i></i><i></i></span> Now playing — LANEIGE
+            Redesign
+          </p>
         </div>
       </div>
-    </main>
-    <div
-      class="modal"
-      id="profile-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="profile-title"
-      hidden
-    >
-      <div class="profile card">
-        <button class="close" id="close-profile-modal" aria-label="닫기">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-        <div class="intro">
-          <img src="images/p.webp" alt="김미진 프로필" />
-          <div>
-            <p class="eyebrow">WEB PUBLISHER & UI DESIGNER</p>
-            <h2 id="profile-title">김미진 <span>/ Seri</span></h2>
-            <p>
-              감성적인 비주얼과 매끄러운 인터랙션으로 오래 머물고 싶은 웹을
-              디자인합니다.
-            </p>
-            <div class="contacts">
-              <a href="mailto:Kkangmelo@gmail.com"
-                ><i class="fa-solid fa-envelope"></i> Email</a
-              ><a
-                href="https://github.com/codebyseri"
+
+      <a class="scroll-cue" href="#tracks" aria-label="아래로 스크롤"
+        >Scroll <i class="fa-solid fa-arrow-down"></i
+      ></a>
+    </header>
+
+    <main>
+      <!-- ================= 01 SELECTED TRACKS ================= -->
+      <section class="section wrap" id="tracks" aria-labelledby="tracks-title">
+        <div class="sec-head reveal">
+          <p class="eyebrow"><b>01</b> SELECTED TRACKS</p>
+          <h2 id="tracks-title">Selected Tracks</h2>
+          <p class="sec-sub">
+            디자인부터 퍼블리싱까지 직접 구현한 프로젝트
+          </p>
+        </div>
+
+        <!-- Featured : LANEIGE -->
+        <article class="featured" aria-labelledby="laneige-title">
+          <div class="featured-media reveal-media">
+            <div class="browser">
+              <div class="browser-bar">
+                <i></i><i></i><i></i>
+                <span>codebyseri.github.io/laneige</span>
+              </div>
+              <div class="browser-view">
+                <img
+                  class="browser-fallback"
+                  src="images/laneige-hero.jpg"
+                  alt=""
+                  loading="lazy"
+                />
+                <iframe
+                  data-src="https://codebyseri.github.io/laneige/index.html"
+                  title="라네즈 리디자인 라이브 미리보기"
+                  tabindex="-1"
+                  inert
+                ></iframe>
+              </div>
+              <a
+                class="browser-hit"
+                href="https://codebyseri.github.io/laneige/index.html"
                 target="_blank"
                 rel="noopener"
-                ><i class="fa-brands fa-github"></i> GitHub</a
-              >
+                aria-label="라네즈 리디자인 라이브 사이트 새 탭에서 열기"
+              ></a>
             </div>
           </div>
+
+          <div class="featured-info reveal">
+            <p class="track-no">TRACK 01 <span>· FEATURED</span></p>
+            <h3 id="laneige-title">라네즈 공식몰 리디자인</h3>
+            <p class="tagline">Clean Flow, Hydrated Mood.</p>
+            <p class="featured-desc">
+              라네즈의 맑은 블루 아이덴티티와 여백을 살린 디자인 시스템을
+              구축하고, 메인 페이지와 워터뱅크 카테고리 페이지를
+              HTML5·CSS3·JavaScript로 직접 하드코딩했습니다. Gemini CLI를 활용해
+              코드 구조를 점검하고 디버깅하며 작업 효율을 높였습니다.
+            </p>
+            <dl class="spec">
+              <div><dt>Period</dt><dd>2026. 07</dd></div>
+              <div><dt>Type</dt><dd>개인 프로젝트</dd></div>
+              <div><dt>Role</dt><dd>UI/UX · Publishing</dd></div>
+            </dl>
+            <ul class="tags" aria-label="사용 기술">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>반응형 웹</li>
+              <li>디자인 시스템</li>
+            </ul>
+            <div class="links">
+              <a
+                class="btn primary magnetic"
+                href="https://codebyseri.github.io/laneige/index.html"
+                target="_blank"
+                rel="noopener"
+                ><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Site</a
+              >
+              <a class="btn magnetic" href="html/web_project03.html"
+                >상세 보기 <i class="fa-solid fa-arrow-right"></i
+              ></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- More tracks -->
+        <ol class="track-list">
+          <li class="track reveal">
+            <span class="track-num">02</span>
+            <a class="track-thumb contain" href="html/web_project02.html" tabindex="-1" aria-hidden="true">
+              <img src="images/FILA%20Logo.jpeg" alt="" loading="lazy" />
+            </a>
+            <div class="track-main">
+              <p class="track-label">REACT CLONE</p>
+              <h3><a href="html/web_project02.html">FILA 공식몰 클론</a></h3>
+              <p class="track-desc">
+                React 학습 과정에서 FILA 공식몰을 클론 코딩하며 컴포넌트 구조와 상태 관리, 반응형 레이아웃을 직접 익힌 프로젝트입니다.
+              </p>
+              <ul class="tags small" aria-label="사용 기술">
+                <li>React</li>
+                <li>Tailwind</li>
+                <li>JavaScript</li>
+              </ul>
+            </div>
+            <div class="track-links">
+              <a href="https://codebyseri.github.io/Fila_react/" target="_blank" rel="noopener"
+                ><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a
+              >
+              <a href="html/web_project02.html"
+                >상세 보기 <i class="fa-solid fa-arrow-right"></i
+              ></a>
+            </div>
+          </li>
+          <li class="track reveal">
+            <span class="track-num">03</span>
+            <a class="track-thumb" href="html/web_project01.html" tabindex="-1" aria-hidden="true">
+              <img src="images/unove-hero.jpg" alt="" loading="lazy" />
+            </a>
+            <div class="track-main">
+              <p class="track-label">BRAND REDESIGN</p>
+              <h3><a href="html/web_project01.html">어노브 공식몰 리디자인</a></h3>
+              <p class="track-desc">
+                헤어케어 브랜드의 톤앤매너는 유지하면서 정보 우선순위를
+                재구성하고, 화보형 레이아웃과 상품 탐색 인터랙션을 반응형으로
+                구현했습니다.
+              </p>
+              <ul class="tags small" aria-label="사용 기술">
+                <li>Figma</li>
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+              </ul>
+            </div>
+            <div class="track-links">
+              <a href="https://codebyseri.github.io/unove/" target="_blank" rel="noopener"
+                ><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a
+              >
+              <a href="html/web_project01.html"
+                >상세 보기 <i class="fa-solid fa-arrow-right"></i
+              ></a>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ================= 02 LIVE SESSIONS (compact) ================= -->
+      <section class="section section-tight wrap" id="sessions" aria-labelledby="sessions-title">
+        <div class="sec-head sec-head-sm reveal">
+          <p class="eyebrow"><b>02</b> LIVE SESSIONS</p>
+          <h2 id="sessions-title">Live Sessions</h2>
+          <p class="sec-sub">
+            기획부터 디자인, 퍼블리싱, 오픈까지 혼자 맡아 완성한 WordPress 실무 프로젝트입니다.<br />ChatGPT·Gemini를 활용해 커스텀 코드 작성과 디버깅 속도를 높였습니다.
+          </p>
         </div>
-        <div class="details">
-          <section>
+        <ul class="session-list">
+          <li class="reveal">
+            <a href="https://duocom.co.kr/" target="_blank" rel="noopener">
+              <strong>duocom <span>듀오콤</span></strong>
+              <span class="role">기업 웹사이트 리뉴얼 구축</span>
+              <span class="credit">기여도 100% · 기획·디자인·퍼블리싱</span>
+              <span class="url">duocom.co.kr <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </a>
+          </li>
+          <li class="reveal">
+            <a href="https://hgpark.kaist.ac.kr/" target="_blank" rel="noopener">
+              <strong>BNA Lab <span>KAIST</span></strong>
+              <span class="role">카이스트 박현규 교수 연구실 웹사이트 신규 구축</span>
+              <span class="credit">기여도 100% · 기획·디자인·퍼블리싱</span>
+              <span class="url">hgpark.kaist.ac.kr <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </a>
+          </li>
+          <li class="reveal">
+            <a href="https://geumseong.net/" target="_blank" rel="noopener">
+              <strong>금성화학 <span>Geumseong</span></strong>
+              <span class="role">기업 웹사이트 리뉴얼 구축</span>
+              <span class="credit">기여도 100% · 기획·디자인·퍼블리싱</span>
+              <span class="url">geumseong.net <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </a>
+          </li>
+        </ul>
+        <p class="session-note reveal">
+          ※ WordPress 기반으로 구축된 실무 프로젝트로, 클라이언트 측 관리자 모드
+          운영 및 후속 수정에 따라 초기 구축 시안·마크업과 일부 상이할 수 있습니다.
+        </p>
+      </section>
+
+      <!-- ================= 03 ARTWORK ARCHIVE ================= -->
+      <section class="section wrap" id="visual" aria-labelledby="visual-title">
+        <div class="sec-head reveal">
+          <p class="eyebrow"><b>03</b> ARTWORK ARCHIVE</p>
+          <h2 id="visual-title">Artwork Archive</h2>
+          <p class="sec-sub">웹 이전의 출발점, 시각디자인 전공 작업물</p>
+        </div>
+        <div class="artworks">
+          <button type="button" class="art" data-src="images/gallery01.jpg" data-title="공모전 수상작">
+            <span class="art-img contain-soft"><img src="images/gallery01.jpg" alt="공모전 수상작 작업" loading="lazy" /></span>
+            <span class="art-cap">공모전 수상작</span>
+          </button>
+          <button type="button" class="art" data-src="images/gallery02.png" data-title="캐릭터굿즈디자인">
+            <span class="art-img"><img src="images/gallery02.png" alt="캐릭터굿즈디자인 작업" loading="lazy" /></span>
+            <span class="art-cap">캐릭터굿즈디자인</span>
+          </button>
+          <button type="button" class="art" data-src="images/gallery03.png" data-title="그래픽디자인">
+            <span class="art-img"><img src="images/gallery03.png" alt="그래픽디자인 작업" loading="lazy" /></span>
+            <span class="art-cap">그래픽디자인</span>
+          </button>
+          <button type="button" class="art" data-src="images/gallery04.png" data-title="캐릭터디자인">
+            <span class="art-img"><img src="images/gallery04.png" alt="캐릭터디자인 작업" loading="lazy" /></span>
+            <span class="art-cap">캐릭터디자인</span>
+          </button>
+          <button type="button" class="art" data-src="images/gallery05.jpg" data-title="편집디자인">
+            <span class="art-img"><img src="images/gallery05.jpg" alt="편집디자인 작업" loading="lazy" /></span>
+            <span class="art-cap">편집디자인</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= 04 ABOUT & INSTRUMENTS ================= -->
+      <section class="section wrap" id="about" aria-labelledby="about-title">
+        <div class="sec-head reveal">
+          <p class="eyebrow"><b>04</b> ABOUT &amp; INSTRUMENTS</p>
+          <h2 id="about-title">About &amp; Instruments</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p class="about-lead">
+              디자인의 감도와 코드의 정밀함,<br />
+              두 영역의 언어를 모두 이해합니다.
+            </p>
+            <p>
+              디자인이 악보라면, 코드는 연주입니다. Figma로 설계한 화면을 시맨틱
+              마크업과 인터랙션으로 직접 연주하며, 디바이스가 바뀌어도 박자가
+              어긋나지 않도록 타이포와 여백을 조율합니다.
+            </p>
+          </div>
+
+          <ol class="instruments">
+            <li class="reveal">
+              <span class="ins-no">01</span>
+              <div>
+                <h3>UI/UX Design</h3>
+                <p>정보 위계가 분명한 와이어프레임과 타이포그래피, 모듈형 컴포넌트로 디자인 시스템을 설계합니다.</p>
+                <ul class="tags small"><li>Figma</li><li>Photoshop</li><li>Illustrator</li><li>InDesign</li><li>After Effects</li></ul>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="ins-no">02</span>
+              <div>
+                <h3>Front-end Publishing</h3>
+                <p>웹 표준과 시맨틱 마크업을 지키며 Flexbox/Grid 반응형 레이아웃과 부드러운 인터랙션을 직접 구현합니다.</p>
+                <ul class="tags small"><li>HTML5</li><li>CSS3 / SCSS</li><li>JavaScript</li><li>React</li><li>WordPress</li></ul>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="ins-no">03</span>
+              <div>
+                <h3>AI-Assisted Workflow</h3>
+                <p>AI 도구로 코드 검증, 크로스 브라우징, 접근성 점검을 빠르게 하고, 아낀 시간은 디테일에 씁니다.</p>
+                <ul class="tags small"><li>ChatGPT</li><li>Gemini</li><li>GitHub</li><li>Chrome DevTools</li></ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="history reveal">
+          <div>
             <h3><i class="fa-solid fa-graduation-cap"></i> Education</h3>
-            <p>
-              <time>2022.03 — 2026.02</time
-              ><strong>영진전문대학교 콘텐츠디자인학과</strong
-              ><span>전문 학사 취득</span>
-            </p>
-            <p>
-              <time>2026.02 — 2026.08</time
-              ><strong
-                >챗GPT&React를 활용한 스마트 UIUX 반응형<br />
-                웹디자인(웹퍼블리셔)</strong
-              ><span>국가기간 훈련과정 705시간 수료</span>
-            </p>
-          </section>
-          <section>
+            <p><time>2026.03 — 2028.02</time><strong>한양사이버대학교 뉴미디어디자인학과</strong><span>4년제 편입 · 재학 중 (2028.02 졸업예정)</span></p>
+            <p><time>2026.02 — 2026.08</time><strong>챗GPT&amp;React 활용한 스마트 UIUX 반응형 웹디자인(웹퍼블리셔)</strong><span>SBS아카데미컴퓨터아트학원 대구 · 국가기간 훈련과정 705시간 수료</span></p>
+            <p><time>2022.03 — 2026.02</time><strong>영진전문대학 콘텐츠디자인과</strong><span>졸업</span></p>
+          </div>
+          <div>
             <h3><i class="fa-solid fa-certificate"></i> Certificate</h3>
-            <p><strong>웹디자인개발기능사</strong><span>2025</span></p>
-            <p><strong>GTQ 그래픽기술자격 1급</strong><span>2021</span></p>
-            <p>
-              <strong>컴퓨터그래픽스운용기능사 · 전자출판기능사</strong
-              ><span>2021</span>
-            </p>
-          </section>
+            <p><time>2025</time><strong>웹디자인개발기능사</strong></p>
+            <p><time>2021</time><strong>GTQ 그래픽기술자격 1급</strong></p>
+            <p><time>2021</time><strong>컴퓨터그래픽스운용기능사 · 전자출판기능사</strong></p>
+          </div>
         </div>
-      </div>
-    </div>
-    <div
-      class="modal artwork-modal"
-      id="artwork-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="artwork-modal-title"
-      hidden
-    >
-      <div class="artwork-viewer">
-        <button
-          class="close artwork-close"
-          id="close-artwork-modal"
-          type="button"
-          aria-label="작품 이미지 닫기"
+      </section>
+    </main>
+
+    <!-- ================= 05 CONTACT ================= -->
+    <footer class="contact wrap" id="contact" aria-labelledby="contact-title">
+      <p class="eyebrow"><b>05</b> CONTACT</p>
+      <h2 id="contact-title" class="reveal">다음 트랙, 함께 재생해요.</h2>
+      <button type="button" class="mail js-copy" data-email="rlamelo0313@naver.com">
+        <span class="mail-text">rlamelo0313@naver.com</span>
+        <span class="mail-hint"><i class="fa-regular fa-copy"></i> 클릭하면 이메일이 복사돼요</span>
+      </button>
+      <div class="contact-links">
+        <a class="btn magnetic" href="https://github.com/codebyseri" target="_blank" rel="noopener"
+          ><i class="fa-brands fa-github"></i> github.com/codebyseri</a
         >
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-        <img id="artwork-modal-image" src="" alt="" />
-        <p id="artwork-modal-title"></p>
       </div>
-    </div>
-    <div
-      class="modal artwork-overview-modal"
-      id="artwork-overview-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="artwork-overview-title"
-      hidden
-    >
-      <div class="artwork-overview-viewer">
-        <button
-          class="close"
-          id="close-artwork-overview"
-          type="button"
-          aria-label="작품 전체보기 닫기"
-        >
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-        <h2 id="artwork-overview-title">Artwork archive</h2>
-        <div class="artwork-overview-grid" id="artwork-overview-grid"></div>
+      <div class="footer-line">
+        <small>© 2026 Kim Mijin · Designed &amp; hard-coded with care</small>
+        <a href="#top" class="to-top">Back to top <i class="fa-solid fa-arrow-up"></i></a>
       </div>
+    </footer>
+
+    <p class="toast" role="status" aria-live="polite"><i class="fa-solid fa-circle-check"></i> <span></span></p>
+
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="작품 크게 보기" hidden>
+      <button type="button" class="lb-close" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
+      <button type="button" class="lb-nav prev" aria-label="이전 작품"><i class="fa-solid fa-angle-left"></i></button>
+      <figure>
+        <img src="" alt="" />
+        <figcaption></figcaption>
+      </figure>
+      <button type="button" class="lb-nav next" aria-label="다음 작품"><i class="fa-solid fa-angle-right"></i></button>
     </div>
   </body>
 </html>

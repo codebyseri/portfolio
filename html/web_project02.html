@@ -3,203 +3,180 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="description" content="FILA React 클론 프로젝트 상세" />
-    <title>Track 02 · FILA — Seri's Record</title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    />
-    <link rel="stylesheet" href="../css/detail.css" />
-    <link rel="stylesheet" href="../css/detail-pj02.css" />
-    <script src="../js/iframe-preview.js" defer></script>
+    <meta name="description" content="FILA 공식몰 클론 프로젝트 상세 — 웹디자이너·퍼블리셔 김미진 포트폴리오" />
+    <title>Track 02 · FILA — 김미진 포트폴리오</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="../css/project.css?v=20261214" />
+    <script src="../js/vendor/gsap.min.js" defer></script>
+    <script src="../js/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="../js/vendor/SplitText.min.js" defer></script>
+    <script src="../js/project.js?v=20261214" defer></script>
   </head>
 
-  <body>
-    <main class="detail-shell">
-      <header class="topbar">
-        <a href="../index.html" class="back-btn"
-          ><i class="fa-solid fa-arrow-left"></i> BACK TO PLAYLIST</a
-        >
-      </header>
-      <div class="layout">
-        <aside class="album-panel card">
-          <div class="cover"></div>
-          <div class="album-copy">
-            <p class="eyebrow">FILA · TRACK 02</p>
-            <h1>Real Flow,<br />Modular Build.</h1>
-            <p class="project-date">
-              2026. 05 — 2026. 06 · 클론 코딩 프로젝트(개인)
-            </p>
-            <div class="meta-grid">
-              <div class="meta">
-                <strong>ROLE</strong><span>React · Publishing</span>
-              </div>
-              <div class="meta">
-                <strong>TOOLS</strong><span>React · Tailwind · JS</span>
-              </div>
-            </div>
+  <body style="--accent: #e92f74; --accent-soft: #ffe9f1">
+    <div class="glow g1" aria-hidden="true"></div>
+    <div class="glow g2" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true"><span></span></div>
+
+    <header class="topline wrap">
+      <a class="back" href="../index.html#tracks"><i class="fa-solid fa-arrow-left"></i> Back to playlist</a>
+      <span class="track-count">TRACK 02 / 03</span>
+    </header>
+
+    <main>
+      <section class="p-hero wrap">
+        <div class="p-hero-copy">
+          <p class="eyebrow">FILA · TRACK 02</p>
+          <h1 class="js-headline">FILA 공식몰 클론</h1>
+          <p class="tagline">Real Flow, Modular Build.</p>
+          <dl class="spec">
+            <div><dt>Period</dt><dd>2026. 05 — 06</dd></div>
+            <div><dt>Type</dt><dd>클론 코딩 (개인)</dd></div>
+            <div><dt>Role</dt><dd>React · Publishing</dd></div>
+            <div><dt>Tools</dt><dd>React · Tailwind · JS</dd></div>
+          </dl>
+          <div class="links">
+            <a class="btn primary magnetic" href="https://codebyseri.github.io/Fila_react/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Site</a>
+            <a class="btn magnetic" href="https://github.com/codebyseri/Fila_react" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
           </div>
-        </aside>
-        <div class="content">
-          <div class="detail-pair">
-            <section class="hero-note card">
-              <div class="section-heading">
-                <div>
-                  <p class="eyebrow">ALBUM LINER NOTES</p>
-                  <h2>실제 쇼핑 흐름을 컴포넌트로 구현</h2>
-                </div>
-              </div>
-              <p>
-                FILA 공식몰의 UI 구조와 주요 구매 흐름을 분석해, 메인 화면부터
-                상품 탐색과 구매 과정까지 실제 서비스와 유사하게 구현했습니다.
-                React 기반의 재사용 가능한 컴포넌트 구조를 설계하고, 호버
-                효과 · 아코디언 · 레이어 팝업 등 주요 인터랙션을 직접 구현했습니다.
-              </p>
-            </section>
-            <section class="info-card card">
-              <p class="eyebrow">BRANDING MOOD</p>
-              <h2>Color track</h2>
-              <div class="palette">
-                <div class="swatch light" style="background: #000">
-                  <span>PRIMARY color</span><b>#000000</b>
-                </div>
-                <div class="swatch light" style="background: #e92f74">
-                  <span>ACCENT color</span><b>#E92F74</b>
-                </div>
-                <div class="swatch" style="background: #fff">
-                  <span>Base color</span><b>#FFFFFF</b>
-                </div>
-                <div class="swatch light" style="background: #000000">
-                  <span>TEXT color</span><b>#000000</b>
-                </div>
-              </div>
-            </section>
-          </div>
-          <div class="detail-pair detail-pair-single">
-            <section class="contribution">
-              <div class="contribution-heading">
-                <p class="eyebrow">MY CONTRIBUTION</p>
-                <h2>쇼핑의 흐름을 분석하고,<br />재사용 가능한 구조로 구현.</h2>
-              </div>
-              <ol class="contribution-list">
-                <li>
-                  <b>01</b>
-                  <div>
-                    <strong>주요 쇼핑 화면 UI 구현</strong>
-                    <p>
-                      메인, 상품 목록, 상품 상세, 장바구니까지 실제 쇼핑 과정에 필요한 4개의 주요 화면을 구성하고, 페이지 간 자연스러운 탐색 흐름을 구현했습니다.
-                    </p>
-                  </div>
-                </li>
-                <li>
-                  <b>02</b>
-                  <div>
-                    <strong>React 기반 컴포넌트 구조 설계</strong>
-                    <p>
-                      상품 카드와 공통 인터페이스 등 반복되는 UI 요소를 React 컴포넌트로 분리해 일관된 화면을 유지하고, 수정과 재사용이 용이한 구조로 설계했습니다.
-                    </p>
-                  </div>
-                </li>
-                <li>
-                  <b>03</b>
-                  <div>
-                    <strong>인터랙션과 구매 흐름 구현</strong>
-                    <p>
-                      호버, 아코디언, 레이어 팝업과 같은 상호작용을 구현하고 상품 탐색부터 상세 확인, 장바구니까지 이어지는 실제 쇼핑 흐름을 연결했습니다.
-                    </p>
-                  </div>
-                </li>
-              </ol>
-            </section>
-          </div>
-          <section class="preview-card card">
-            <div class="section-heading">
-              <div>
-                <p class="eyebrow">KEY SCREEN PREVIEW</p>
-                <h2>Explore the React build</h2>
-              </div>
-            </div>
-            <div class="preview-grid">
-              <div class="screen-mockup">
-                <div class="browser-header">
-                  <div class="dots">
-                    <i class="dot red"></i><i class="dot yellow"></i
-                    ><i class="dot green"></i>
-                  </div>
-                  <span class="mock-caption">01. Ui Design - Main</span>
-                </div>
-                <iframe src="https://codebyseri.github.io/Fila_react/"></iframe>
-              </div>
-              <div class="screen-mockup">
-                <div class="browser-header">
-                  <div class="dots">
-                    <i class="dot red"></i><i class="dot yellow"></i
-                    ><i class="dot green"></i>
-                  </div>
-                  <span class="mock-caption">02. Ui Design - Product list</span>
-                </div>
-                <iframe
-                  src="https://codebyseri.github.io/Fila_react/#/products"
-                ></iframe>
-              </div>
-              <div class="screen-mockup">
-                <div class="browser-header">
-                  <div class="dots">
-                    <i class="dot red"></i><i class="dot yellow"></i
-                    ><i class="dot green"></i>
-                  </div>
-                  <span class="mock-caption"
-                    >03. Ui Design - Product detail</span
-                  >
-                </div>
-                <iframe
-                  src="https://codebyseri.github.io/Fila_react/#/product/mighty-shirt"
-                ></iframe>
-              </div>
-              <div class="screen-mockup">
-                <div class="browser-header">
-                  <div class="dots">
-                    <i class="dot red"></i><i class="dot yellow"></i
-                    ><i class="dot green"></i>
-                  </div>
-                  <span class="mock-caption">04. Ui Design - Cart</span>
-                </div>
-                <iframe
-                  src="https://codebyseri.github.io/Fila_react/#/cart"
-                ></iframe>
-              </div>
-            </div>
-          </section>
-          <nav class="track-nav card">
-            <div class="section-heading">
-              <div>
-                <p class="eyebrow">PROJECT PLAYLIST</p>
-                <h2>More tracks</h2>
-              </div>
-            </div>
-            <div class="track-list">
-              <a href="web_project01.html" class="mini-track"
-                ><b>01</b>
-                <div><strong>UNOVE</strong><span>Web renewal</span></div> </a
-              ><a href="web_project02.html" class="mini-track active"
-                ><b>02</b>
-                <div><strong>FILA</strong><span>React clone</span></div> </a
-              ><a href="web_project03.html" class="mini-track"
-                ><b>03</b>
-                <div><strong>LANEIGE</strong><span>Web renewal</span></div>
-              </a>
-              <!-- <a href="web_project04.html" class="mini-track"
-                ><b>04</b>
-                <div><strong>PROJECT 04</strong><span>Coming soon</span></div>
-              </a> -->
-            </div>
-          </nav>
-          <footer class="page-footer">
-            <span>Designed & published by Seri</span
-            ><a href="../index.html">Return to dashboard ↑</a>
-          </footer>
         </div>
-      </div>
+        <div class="p-cover" aria-hidden="true">
+          <div class="cover-card">
+            <div class="cover-img contain" style="background-image: url('../images/FILA%20Logo.jpeg')"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow"><b>01</b> OVERVIEW</p>
+          <h2>실제 쇼핑 흐름을 컴포넌트로 구현</h2>
+        </div>
+        <p class="lead reveal">React 학습 과정에서 FILA 공식몰을 클론 코딩하며 컴포넌트 구조와 상태 관리, 반응형 레이아웃을 직접 익힌 프로젝트입니다.</p>
+      </section>
+      <section class="section wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow"><b>02</b> BRANDING MOOD</p>
+          <h2>Color track</h2>
+        </div>
+        <ul class="palette">
+          <li class="swatch reveal"><span class="chip" style="background:#000000"></span><b>Primary</b><code>#000000</code></li>
+          <li class="swatch reveal"><span class="chip" style="background:#E92F74"></span><b>Accent</b><code>#E92F74</code></li>
+          <li class="swatch reveal"><span class="chip bordered" style="background:#FFFFFF"></span><b>Base</b><code>#FFFFFF</code></li>
+          <li class="swatch reveal"><span class="chip" style="background:#000000"></span><b>Text</b><code>#000000</code></li>
+        </ul>
+      </section>
+      <section class="section wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow"><b>03</b> MY CONTRIBUTION</p>
+          <h2>쇼핑의 흐름을 분석하고,<br />재사용 가능한 구조로 구현.</h2>
+        </div>
+        <ol class="contrib">
+          <li class="reveal">
+            <span class="c-no">01</span>
+            <div>
+              <h3>주요 쇼핑 화면 UI 구현</h3>
+              <p>메인, 상품 목록, 상품 상세, 장바구니까지 실제 쇼핑 과정에 필요한 4개의 주요 화면을 구성하고, 페이지 간 자연스러운 탐색 흐름을 구현했습니다.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="c-no">02</span>
+            <div>
+              <h3>React 기반 컴포넌트 구조 설계</h3>
+              <p>상품 카드와 공통 인터페이스 등 반복되는 UI 요소를 React 컴포넌트로 분리해 일관된 화면을 유지하고, 수정과 재사용이 용이한 구조로 설계했습니다.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="c-no">03</span>
+            <div>
+              <h3>인터랙션과 구매 흐름 구현</h3>
+              <p>호버, 아코디언, 레이어 팝업과 같은 상호작용을 구현하고 상품 탐색부터 상세 확인, 장바구니까지 이어지는 실제 쇼핑 흐름을 연결했습니다.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="section wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow"><b>04</b> KEY SCREEN PREVIEW</p>
+          <h2>Key screens</h2>
+        </div>
+        <div class="mockups count-4 is-stacked">
+          <figure class="mockup reveal">
+            <div class="mockup-bar"><i></i><i></i><i></i><span>01. Main</span></div>
+            <div class="mockup-view">
+              <iframe data-src="https://codebyseri.github.io/Fila_react/" title="FILA 공식몰 클론 · 01. Main 미리보기" tabindex="-1" loading="lazy"></iframe>
+              <div class="mockup-overlay">
+                <button type="button" class="mockup-activate"><i class="fa-solid fa-computer-mouse"></i> 미리보기 조작</button>
+                <a href="https://codebyseri.github.io/Fila_react/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> 새 탭</a>
+              </div>
+              <button type="button" class="mockup-release" hidden><i class="fa-solid fa-arrow-pointer"></i> 페이지 스크롤로 돌아가기</button>
+            </div>
+          </figure>
+          <figure class="mockup reveal">
+            <div class="mockup-bar"><i></i><i></i><i></i><span>02. Product List</span></div>
+            <div class="mockup-view">
+              <iframe data-src="https://codebyseri.github.io/Fila_react/#/products" title="FILA 공식몰 클론 · 02. Product List 미리보기" tabindex="-1" loading="lazy"></iframe>
+              <div class="mockup-overlay">
+                <button type="button" class="mockup-activate"><i class="fa-solid fa-computer-mouse"></i> 미리보기 조작</button>
+                <a href="https://codebyseri.github.io/Fila_react/#/products" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> 새 탭</a>
+              </div>
+              <button type="button" class="mockup-release" hidden><i class="fa-solid fa-arrow-pointer"></i> 페이지 스크롤로 돌아가기</button>
+            </div>
+          </figure>
+          <figure class="mockup reveal">
+            <div class="mockup-bar"><i></i><i></i><i></i><span>03. Product Detail</span></div>
+            <div class="mockup-view">
+              <iframe data-src="https://codebyseri.github.io/Fila_react/#/product/mighty-shirt" title="FILA 공식몰 클론 · 03. Product Detail 미리보기" tabindex="-1" loading="lazy"></iframe>
+              <div class="mockup-overlay">
+                <button type="button" class="mockup-activate"><i class="fa-solid fa-computer-mouse"></i> 미리보기 조작</button>
+                <a href="https://codebyseri.github.io/Fila_react/#/product/mighty-shirt" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> 새 탭</a>
+              </div>
+              <button type="button" class="mockup-release" hidden><i class="fa-solid fa-arrow-pointer"></i> 페이지 스크롤로 돌아가기</button>
+            </div>
+          </figure>
+          <figure class="mockup reveal">
+            <div class="mockup-bar"><i></i><i></i><i></i><span>04. Cart</span></div>
+            <div class="mockup-view">
+              <iframe data-src="https://codebyseri.github.io/Fila_react/#/cart" title="FILA 공식몰 클론 · 04. Cart 미리보기" tabindex="-1" loading="lazy"></iframe>
+              <div class="mockup-overlay">
+                <button type="button" class="mockup-activate"><i class="fa-solid fa-computer-mouse"></i> 미리보기 조작</button>
+                <a href="https://codebyseri.github.io/Fila_react/#/cart" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> 새 탭</a>
+              </div>
+              <button type="button" class="mockup-release" hidden><i class="fa-solid fa-arrow-pointer"></i> 페이지 스크롤로 돌아가기</button>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <nav class="section wrap" aria-labelledby="more-title">
+        <div class="sec-head reveal">
+          <p class="eyebrow">PROJECT PLAYLIST</p>
+          <h2 id="more-title">More tracks</h2>
+        </div>
+        <ul class="more-list">
+          <li>
+            <a class="more-track" href="web_project03.html">
+              <span class="m-no">01</span>
+              <span class="m-thumb"><img src="../images/laneige-hero.jpg" alt="" loading="lazy" /></span>
+              <span class="m-main"><strong>라네즈 공식몰 리디자인</strong><small>Design System · Publishing</small></span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </li>
+          <li>
+            <a class="more-track" href="web_project01.html">
+              <span class="m-no">03</span>
+              <span class="m-thumb"><img src="../images/unove-hero.jpg" alt="" loading="lazy" /></span>
+              <span class="m-main"><strong>어노브 공식몰 리디자인</strong><small>Brand Redesign</small></span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </li>
+        </ul>
+      </nav>
     </main>
+
+    <footer class="p-footer wrap">
+      <small>© 2026 Kim Mijin · Designed &amp; hard-coded with care</small>
+      <a href="../index.html">Back to main <i class="fa-solid fa-arrow-up"></i></a>
+    </footer>
   </body>
 </html>
